@@ -1,0 +1,11 @@
+services:
+  donrecibot:
+    build: .
+    container_name: donrecibot
+    env_file:
+      - .env
+    environment:
+      - DATA_DIR=${CONTAINER_DATA_DIR}
+    volumes:
+      - ${HOST_DATA_DIR}:${CONTAINER_DATA_DIR}
+    restart: unless-stopped
